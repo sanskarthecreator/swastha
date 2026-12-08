@@ -16,11 +16,6 @@
     --color-sidebar-primary: var(--sidebar-primary);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -39,69 +34,54 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
+    --radius-sm: calc(var(--radius) * 0.5);
+    --radius-md: calc(var(--radius) * 0.75);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-xl: calc(var(--radius) * 1.25);
+    --radius-2xl: calc(var(--radius) * 1.5);
 }
 
 :root {
     --background: #F8FAFC;
-    --foreground: #1E293B;
+    --foreground: #0F172A;
     --card: #FFFFFF;
-    --card-foreground: #1E293B;
+    --card-foreground: #0F172A;
     --popover: #FFFFFF;
-    --popover-foreground: #1E293B;
+    --popover-foreground: #0F172A;
     --primary: #0D9488;
     --primary-foreground: #FFFFFF;
     --secondary: #F1F5F9;
-    --secondary-foreground: #1E293B;
+    --secondary-foreground: #0F172A;
     --muted: #F1F5F9;
-    --muted-foreground: #64748B;
+    --muted-foreground: #475569;
     --accent: #F0FDFA;
-    --accent-foreground: #0D9488;
-    --destructive: #EF4444;
+    --accent-foreground: #0F766E;
+    --destructive: #DC2626;
     --border: #E2E8F0;
-    --input: #E2E8F0;
+    --input: #CBD5E1;
     --ring: #0D9488;
-    --radius: 1rem;
+    --radius: 0.75rem;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #0B1120;
+    --foreground: #F8FAFC;
+    --card: #111827;
+    --card-foreground: #F8FAFC;
+    --popover: #111827;
+    --popover-foreground: #F8FAFC;
+    --primary: #14B8A6;
+    --primary-foreground: #042F2E;
+    --secondary: #1E293B;
+    --secondary-foreground: #F8FAFC;
+    --muted: #1E293B;
+    --muted-foreground: #94A3B8;
+    --accent: #134E4A;
+    --accent-foreground: #CCFBF1;
+    --destructive: #F87171;
+    --border: #1E293B;
+    --input: #334155;
+    --ring: #14B8A6;
 }
 
 @layer base {
@@ -109,25 +89,31 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
-    background-image: radial-gradient(#0D9488 0.5px, transparent 0.5px);
-    background-size: 24px 24px;
-    background-attachment: fixed;
-    background-opacity: 0.05;
+    @apply bg-background text-foreground antialiased;
   }
   html {
     @apply font-sans;
   }
-  
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-[#0D9488] ring-offset-2 ring-offset-background;
   }
-  ::-webkit-scrollbar-track {
-    @apply bg-transparent;
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
   }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-[#E2E8F0] rounded-full hover:bg-[#CBD5E1] transition-colors;
+  body {
+    background: white !important;
+    color: #0F172A !important;
+  }
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
   }
 }
